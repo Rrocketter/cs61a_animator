@@ -34,8 +34,6 @@ jobs:
         run: gleam build
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - name: Prepare site
         run: |
           mkdir -p _site/build
