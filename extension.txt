@@ -1,0 +1,11 @@
+Chromatic Cadence is a color-design feature for animated drawings. The user can
+choose among several coordinated palettes, such as Ember, Tidepool, Forest, and
+Prism, then choose how many consecutive paths share each color: one path, a pair,
+or a group of four. The renderer cycles through the palette as it visits the
+paths returned by the draw function, so long drawings develop a repeating color
+rhythm instead of using one color for every line. The selected palette and
+cadence are shown as controls beside the editor and can be changed without
+editing the drawing program. A palette or cadence change re-renders the current
+result from the beginning, while the path geometry, timing, and user code remain
+unchanged. This makes repeated structures and animation phases easier to see,
+and lets users quickly restyle the same drawing for different moods.
