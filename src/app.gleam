@@ -128,6 +128,13 @@ fn result_output(result: Result(List(Path), String)) -> String {
   }
 }
 
+fn parse_speed(value: String) -> Result(Float, Nil) {
+  case float.parse(value) {
+    Ok(speed) -> Ok(speed)
+    Error(Nil) -> int.parse(value) |> result.map(int.to_float)
+  }
+}
+
 fn render_result(
   result: Result(List(Path), String),
   palette: Palette,
@@ -311,7 +318,7 @@ pub fn update(model: Model, msg: Msg) -> #(Model, Effect(Msg)) {
       }
 
     SetSpeed(value) ->
-      case float.parse(value) {
+      case parse_speed(value) {
         Ok(speed) ->
           #(
             Model(..model, speed:, output: model.output),
